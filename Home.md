@@ -106,7 +106,7 @@ Example of a tabwindow with a (slightly) different standardstyle:
 ```
 
 ## Transfer your EMCO to an Adjustable TabWindow
-If you don't know what is EMCO check this out: https://github.com/demonnic/EMCO/wiki
+If you don't know what EMCO is check this out: https://github.com/demonnic/EMCO/wiki
 
 To transfer your EMCO tabs into an Adjustable TabWindow just use:
 ```lua
