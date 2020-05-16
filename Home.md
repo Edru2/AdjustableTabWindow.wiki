@@ -104,3 +104,12 @@ Example of a tabwindow with a (slightly) different standardstyle:
       tabwin2
     )
 ```
+
+## Transfer your EMCO to an Adjustable TabWindow
+If you don't know what is EMCO check this out: https://github.com/demonnic/EMCO/wiki
+
+To transfer your EMCO tabs into an Adjustable TabWindow just use:
+```lua
+tabwindow:transferEMCO(myEMCO) -- this will transfer your EMCO tabs from "myEMCO" to the tabwindow "tabwindow"
+```
+Note that saving and loading of your Tabwindows should also take place after your EMCO-tabs are transferred.
