@@ -11,3 +11,5 @@
 [Creation constraints](https://github.com/Edru2/AdjustableTabWindow/wiki#constraints)
 
 [Style your TabWindow](https://github.com/Edru2/AdjustableTabWindow/wiki#style-your-tabwindow)
+
+[Transfer your EMCO to an Adjustable TabWindow](https://github.com/Edru2/AdjustableTabWindow/wiki#transfer-your-emco-to-an-adjustable-tabwindow)
