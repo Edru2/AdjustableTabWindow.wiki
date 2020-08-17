@@ -141,6 +141,10 @@ To save your tab-positions just use your EMCOs save and load functions.
 
 ## Transfer your EMCO to an Adjustable TabWindow
 
+**Note:** This is only needed if you want to transfer your EMCO to an already existing AdjustableTabWindow.
+If you just want your EMCO to have Adjustable TabWindow functionality it is better to use the function above
+https://github.com/Edru2/AdjustableTabWindow/wiki#give-your-emco-adjustable-tabwindow-functionality
+
 To transfer your EMCO tabs into an Adjustable TabWindow just use:
 ```lua
 tabwindow:transferEMCO(myEMCO) -- this will transfer your EMCO tabs from "myEMCO" to the tabwindow "tabwindow"
