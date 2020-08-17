@@ -12,4 +12,6 @@
 
 [Style your TabWindow](https://github.com/Edru2/AdjustableTabWindow/wiki#style-your-tabwindow)
 
+[Give your EMCO Adjustable Tabs](https://github.com/Edru2/AdjustableTabWindow/wiki#give-your-emco-adjustable-tabwindow-functionality)
+
 [Transfer your EMCO to an Adjustable TabWindow](https://github.com/Edru2/AdjustableTabWindow/wiki#transfer-your-emco-to-an-adjustable-tabwindow)
