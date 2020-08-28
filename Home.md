@@ -41,7 +41,32 @@ By pressing the restore icon the window can be reverted to be a tab.
 ## Change the Tab position by DoubleClick
 Another method to send tabs to another window is to doubleclick the tab (also possible when the tab is a window).
 
-After double clicking the tab the tabwindows tabbar will be highlighted and the tab can be send to any tabwindow by clicking on the right spot on the tabbar, this also allows to send the tab to a UserWindow whit that even put to another monitor for example.
+After double clicking the tab the tabwindows tabbar will be highlighted and the tab can be send to any tabwindow by clicking on the right spot on the tabbar, this also allows to send the tab to a UserWindow.
+
+## Create TabWindow by dropping tab on floating window
+If you drop a Tab into an floating TabWindow it will automatically creating it's own tempTabWindow which behaves like a normal TabWindow
+with the difference that it will disappear if it doesn't contain any tab anymore.
+TempTabWindows will be also saved by using the save/load options
+
+## Create tempTabWindow by the right-click option "tabify"
+Your floating TabWindows have a right-click menu with the custom option tabify.
+This will also create a tempTabWindow and put your floating TabWindow in it.
+
+## "tabify" any Geyser.Container
+Even after the creation of your TabWindow and your Geyser.Container it is possible to use the function
+tabwindow:addToTabWindow(container) which allows you to put any container into a tab. This can be saved/loaded by tabwindow:save()/load().
+
+## add Tabify menu to your Adjustable Container
+To add the tabify menu to any Adjustable Container just use.
+```lua
+tabwindow:addTabifyMenu(myadjustablecontainer)
+```
+To add the option to all your Adjustable.Container at once it is possible to use the **Adjustable.Container:doAll** function:
+```lua
+Adjustable.Container:doAll(function(s) tabwindow:addTabifyMenu(s) end)
+```
+
+
 
 ## Save/Load
 The position and even the container (if in a UserWindow) are saveable and loadable by using for example:
@@ -49,12 +74,22 @@ The position and even the container (if in a UserWindow) are saveable and loadab
 tabwindow:save()
 ```
 This will save the position of all created tabs (even them of other tabwindows, it is similar to the Adjustable.Container:saveAll() function)
+It is also possible to save into different slots. For example:
+```lua
+tabwindow:save(1)
+```
+To (re)load all settings use:
 ```lua
 tabwindow:load()
 ```
-Will reload all the settings (positions)
+For loading settings saved in slot 1
+```lua
+tabwindow:load(1)
+```
 
 **Both of the functions will only work if the TabWindows and the tabs are all created already!**
+
+**Only exception are tabified Containers and tempTabWindows which will be (re)created on reloading**
 
 ## Adjustable TabWindow functions
 Other functions are:
@@ -75,6 +110,16 @@ tabwindow:setActiveTabFGColor(color) -- sets the text color for the active tab.
 tabwindow:setInactiveTabFGColor(color) -- sets the text color for the inactive tab. 
 tabwindow:setSingleTabFont(tabname, font) -- sets the font for a single tab. If you use setTabFont this will be overridden 
 tabwindow:setTabFont(font) -- sets the font for all tabs in tabwindow 
+tabwindow:addToTabWindow(container)  	-- adds your Geyser.Container to your tabwindow and creates a tab from it 
+ 			 	 	--(tabtext will be the container name). this is saveable/loadable by tabwindow:save/load
+tabwindow:tabify(adjustable container)  -- changes your adjustable container into a temp tabwindow. 
+ 			 	 	--this is saveable/loadable by tabwindow:save/load
+tabwindow:addTabifyMenu(adjcontainer) 	-- adds a custom menu to your adjustable.container right click menu which allows you to transform
+ 	 	 	 	 	-- it into a tempTabWindow
+tabwindow:save([slot], [directory]) 	-- saves all your tabwindows settings (including tempTabWindows and tabified Containers)
+tabwindow:load([slot], [directory]) 	-- loads all your tabwindows settings (including tempTabWindows and tabified Containers)
+ 	 	 	 	 	
+
 ```
 
 ## Constraints
@@ -103,6 +148,9 @@ activeTabStyle 		= style of the active tab
 chosenTabStyle 		= style of the by double click chosen tab
 overlayStyle 		= style of the overlay to show the tabbars
 gap 		 	= How many pixels to put between the tabs and the tab containers
+tempWindowConf 		= Configuration of your tempWindows. As the tempWindow is an Adjustable Container it uses the same constraints.
+			  It is a table value. For example tempWindowConf = {padding = 9, buttonsize = 12} 
+			  see: https://wiki.mudlet.org/w/Manual:Geyser#Change_Adjustable_Container_Style
 ```
 
 ## Style your TabWindow
@@ -124,6 +172,7 @@ Example of a tabwindow with a (slightly) different standardstyle:
       tabwin2
     )
 ```
+
 ## Give your EMCO Adjustable TabWindow functionality
 
 If you don't know what EMCO is check this out: https://github.com/demonnic/EMCO/wiki
